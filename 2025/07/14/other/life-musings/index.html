@@ -42,7 +42,7 @@
 <meta property="og:image" content="https://github.com/Richard110206/Blog-image/blob/main/article/General/life-musings/server%20login.png?raw=true">
 <meta property="og:image" content="https://github.com/Richard110206/Blog-image/blob/main/article/General/life-musings/inside%20scoop.png?raw=true">
 <meta property="article:published_time" content="2025-07-14T15:34:51.000Z">
-<meta property="article:modified_time" content="2026-12-19T04:40:41.910Z">
+<meta property="article:modified_time" content="2026-12-21T12:17:23.516Z">
 <meta property="article:author" content="Li Qinxuan">
 <meta property="article:tag" content="updating">
 <meta name="twitter:card" content="summary_large_image">
@@ -317,7 +317,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          55k words
+          56k words
         
       </span>
     
@@ -328,7 +328,7 @@
         
         
         
-          459 mins
+          466 mins
         
       </span>
     
@@ -1653,6 +1653,17 @@
 <li>被种草了《Overcooked！》，Steam喜加一！键鼠操作确实感觉不如手柄来得习惯，因为各种联网等问题，最后也没能好好联机玩上几局！</li>
 </ul>
 </li>
+<li>12.19
+<ul>
+<li>在《煤炭学报》上看到了我们学院老师的相关论文，感觉它和我们之前的“灵瞳勘顶”项目在技术路线上几乎一致。具体来说，他们使用 DeepSeek 大模型蒸馏生成指令样本，再进行 LoRA 微调。消融实验对比的是基模（大模型本身）、微调后的模型，以及最后加上 RAG 之后的。这个思路跟我们差不多，但我觉得他们的 Benchmark 做得更好一点：他们分为客观题和主观题，每种题型都分四个不同的领域去做。此外，他们的智能体做得比较克制，一共是 3 个。这跟我们的不一样，其中有一个不算智能体，是像“Tools”一样来进行应力分析繁衍算法的，这比我们要专业得多。我觉得我们可以去进行一下参考，将他们用于冲击地压的技术迁移到我们这个顶板灾害震动的预警上面。我试图发邮件要到源代码，但是他们和华为有合作，部署在山能集团上了，就只能尝试用 GPT 去复刻一下了！</li>
+</ul>
+</li>
+<li>12.20
+<ul>
+<li>今天复现了杨老师的论文，包括：用提示词诱导方法构造数据集；第一次尝试租用算力进行训练。关于算力租用，大家常用的是 AutoDL，卡多但是根本抢不到，还充了 100 块钱浪费了，真是“有钱没地方花”。后来我只能在小红书上找一个用户随便推荐的平台注册了一下，这上面卡倒挺多的。我用 ChatGPT 远程连接简单跑了一下，4090 差不多跑了两个小时就跑完了。数据集后面还要优化，并做一下简单的测评。</li>
+<li>上服务器跑微调，很快把 GPT 的额度用完了，zcode 也没了，DeepSeek 感觉还是很贵不舍得用，于是就转向了最近很火的 Google AntiGravity。手机上要在 App Store 里面换成美区才能打开订阅：价格还挺便宜的，Pro 版前三个月是 5 刀，之后每月 20 刀。想着也无所谓，就试一试。结果后面搞客户端 AntiGravity 搞了半天，网上也有各种尝试的办法：<a target="_blank" rel="noopener" href="https://blog.aixiaobo.cn/posts/antigravity-region-not-available-guide/">反重力（Antigravity）地区不支持报错怎么办？手把手教你修改谷歌账号地区</a>，比 GPT 严，一度觉得比 Claude 都严，好在把它攻破了。一开始要求 verification，总是要验证短信和扫脸什么的，半天进不去。上 GitHub 找了个 <a target="_blank" rel="noopener" href="https://github.com/havenicec/google-qr-sms-helper">SMS Helper</a>，结果似乎版本更新了无法在 QR 码中识别到信息，后来折腾半天，反正就各种尝试吧，最后也算是成功进去了。后面登进 AntiGravity 之后，对话又没办法正常回复，提示我的 IP location:CN。开了 TUN 模式还是不行，就在我沮丧回学校的路上，发现是要更新节点。回到宿舍远程连接查了 IP 纯净度，果然可能买的梯子太便宜了，美国节点纯净度显示高风险；切到日本节点，情况就好一点，可以正常使用了。</li>
+</ul>
+</li>
 </ul>
 
                 
@@ -1718,7 +1729,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>Updated on</div>
-          <div>December 19, 2026</div>
+          <div>December 21, 2026</div>
         </div>
       
       
