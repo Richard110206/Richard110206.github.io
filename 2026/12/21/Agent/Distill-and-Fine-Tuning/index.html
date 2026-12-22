@@ -19,16 +19,16 @@
   <meta name="author" content="Li Qinxuan">
   <meta name="keywords" content="">
   
-    <meta name="description" content="考虑到进行后训练微调可能需要租用算力，如果是实验室没有算力支撑，个人开发者进行学习目的，可以参考全网免费 GPU 资源收集（2026-07-15 整理）。 这里应老师要求，在原来灵潼勘顶的项目上增加一些多智能体和 skill 的内容，但其实做得非常不好：模型没有单独微调，检索增强生成也没有怎么细做；智能体很多也只是引用了简单的数学工具，没有 3D 引擎的渲染等等。于是，就变成了优化这个项目、继续深">
+    <meta name="description" content="考虑到进行后训练微调可能需要租用算力，如果是实验室没有算力支撑，个人开发者进行学习目的，可以参考全网免费 GPU 资源收集（2026-07-15 整理）。但是非常令人瘫坐眩晕的事情啊是今天才看到 Unsloth 上可以使用 Qwen4 35B在 8G 显存和 32G 内存的电脑上进行本地微调了。正好，我这个拯救者符合它的最低条件。当时没看到，要不然就能尝试一下本地了。所以下次微调前一定要好好和 G">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Distill and Fine-Tuning">
 <meta property="og:url" content="http://example.com/2026/12/21/Agent/Distill-and-Fine-Tuning/index.html">
 <meta property="og:site_name" content="Welcome To Li Qinxuan&#39;s Blog！">
-<meta property="og:description" content="考虑到进行后训练微调可能需要租用算力，如果是实验室没有算力支撑，个人开发者进行学习目的，可以参考全网免费 GPU 资源收集（2026-07-15 整理）。 这里应老师要求，在原来灵潼勘顶的项目上增加一些多智能体和 skill 的内容，但其实做得非常不好：模型没有单独微调，检索增强生成也没有怎么细做；智能体很多也只是引用了简单的数学工具，没有 3D 引擎的渲染等等。于是，就变成了优化这个项目、继续深">
+<meta property="og:description" content="考虑到进行后训练微调可能需要租用算力，如果是实验室没有算力支撑，个人开发者进行学习目的，可以参考全网免费 GPU 资源收集（2026-07-15 整理）。但是非常令人瘫坐眩晕的事情啊是今天才看到 Unsloth 上可以使用 Qwen4 35B在 8G 显存和 32G 内存的电脑上进行本地微调了。正好，我这个拯救者符合它的最低条件。当时没看到，要不然就能尝试一下本地了。所以下次微调前一定要好好和 G">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://raw.githubusercontent.com/Richard110206/Blog-image/main/cover/Distill-and-Fine-Tuning.jpg">
 <meta property="article:published_time" content="2026-12-21T12:27:26.000Z">
-<meta property="article:modified_time" content="2026-12-21T13:04:34.844Z">
+<meta property="article:modified_time" content="2026-12-21T15:15:45.800Z">
 <meta property="article:author" content="Li Qinxuan">
 <meta property="article:tag" content="LLM">
 <meta property="article:tag" content="Fine-Tuning">
@@ -305,7 +305,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          576 words
+          1.9k words
         
       </span>
     
@@ -316,7 +316,7 @@
         
         
         
-          5 mins
+          17 mins
         
       </span>
     
@@ -367,17 +367,28 @@
             
               <div class="markdown-body">
                 
-                <p>考虑到进行后训练微调可能需要租用算力，如果是实验室没有算力支撑，个人开发者进行学习目的，可以参考<a target="_blank" rel="noopener" href="https://70asunflower.github.io/posts/free-gpu-resources/">全网免费 GPU 资源收集（2026-07-15 整理）</a>。</p>
-<p>这里应老师要求，在原来灵潼勘顶的项目上增加一些多智能体和 skill 的内容，但其实做得非常不好：模型没有单独微调，检索增强生成也没有怎么细做；智能体很多也只是引用了简单的数学工具，没有 3D 引擎的渲染等等。于是，就变成了优化这个项目、继续深挖的心态。毕竟截止笔者写稿的时候，已经拿了“挑战杯”揭榜挂帅的国三、采矿实践大赛的金奖（国金），以及 AIC 全球人工智能算法精英挑战赛的一等奖（国一），成果还是比较丰硕的。但是深挖细节的话，很多创新细节其实都只是 PPT 包装的内容，很缺乏深度。于是简单了解以后，发现了我们学校老师的：<a target="_blank" rel="noopener" href="https://www.mtxb.com.cn/article/doi/10.13225/j.cnki.jccs.2025.1659">基于知识增强的冲击地压垂域大模型构建及应用</a>,里面关注的核心因素与我们顶板灾害几乎完全一致，同时里面用到的大模型技术栈也是我都比较熟悉的，只是没有系统地去工程化实践，以及按科研的这种严谨程度去进行 benchmark 测试，所以打算学习一下这个，以这篇文章的复现作为实践去完善我们的项目。但很可惜啊，我本来想要源代码，还给杨旭老师发了邮件。但是杨旭老师说他们和华为矿山集团签约了项目，马上在山东集团落地了，所以核心代码无法提供。虽然非常可惜，但这也正好给了我一个自己来训练模型进行微调的机会。</p>
-<h2 id="项目目标">项目目标</h2>
-<h2 id="整体流程">整体流程</h2>
-<ol>
-<li><strong>数据准备</strong>：收集与整理煤矿顶板灾害相关语料</li>
-<li><strong>DeepSeek 蒸馏</strong>：生成指令微调样本并清洗校验</li>
-<li><strong>模型微调</strong>：基于蒸馏数据进行 SFT 训练</li>
-<li><strong>评估与部署</strong>：效果对比与推理验证</li>
-</ol>
-<h2 id="记录">记录</h2>
+                <p>考虑到进行后训练微调可能需要租用算力，如果是实验室没有算力支撑，个人开发者进行学习目的，可以参考<a target="_blank" rel="noopener" href="https://70asunflower.github.io/posts/free-gpu-resources/">全网免费 GPU 资源收集（2026-07-15 整理）</a>。但是非常令人瘫坐眩晕的事情啊是今天才看到 <a target="_blank" rel="noopener" href="https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/gguf-training?utm_source=chatgpt.com#unsloth-desktop">Unsloth 上可以使用 Qwen4 35B在 8G 显存和 32G 内存的电脑上进行本地微调了</a>。正好，我这个拯救者符合它的最低条件。当时没看到，要不然就能尝试一下本地了。所以下次微调前一定要好好和 GPT 聊一聊，确认一下所需配置。哎，也是当时 CS336 关于 FLOPS、配置以及决定微调模型大小这块没有学好啊。当然，Qwen4也是一个奇葩，新的架构这谁能猜到呢？35B 都能本地推理、本地微调了。不过这个肯定也是显存越大，它对应跑得就越快嘛，对吧</p>
+<figure class="highlight python"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs python">model, tokenizer = FastLanguageModel.from_pretrained(<br>    model_name=MODEL, revision=REVISION, gguf_file=GGUF, gguf_packed=<span class="hljs-literal">True</span>,<br>    offload_layers=<span class="hljs-string">"auto"</span>, max_seq_length=args.max_length,<br>)<br></code></pre></td></tr></tbody></table></figure>
+<ul>
+<li><code>gguf_packed=True</code> 这里表示基座权重量化打包，仅在算子执行前会做临时反量化，避免全量反量化为 BF16、FP16 常驻显存</li>
+<li><code>offload_layers="auto"</code>这里表示检测显卡剩余的显存，从而决定多少层模型放在内存（RAM）中，多少层留在显存（GPU）中</li>
+</ul>
+<p>这里插个题外话<a target="_blank" rel="noopener" href="https://unsloth.ai/">unsloth</a>他之前主要是做提升微调速度、减少显存占用的。后面发展成了集训练微调、强化学习、本地推理于一体的完整工具。现在他也推出了 Desktop 桌面版，基本上实现了无代码微调，你只要上传数据集（dataset），调整一下参数（parameters），就可以直接进行微调,还可以直接在内置的 chat 界面测试模型效果。</p>
+<p>这里应老师要求，在原来灵瞳勘顶的项目上增加一些多智能体和 skill 的内容，但其实做得非常不好：模型没有单独微调，检索增强生成也没有怎么细做；智能体很多也只是引用了简单的数学工具，没有 3D 引擎的渲染等等。于是，就变成了优化这个项目、继续深挖的心态。毕竟截止笔者写稿的时候，已经拿了“挑战杯”揭榜挂帅的国三、采矿实践大赛的金奖（国金），以及 AIC 全球人工智能算法精英挑战赛的一等奖（国一），成果还是比较丰硕的。但是深挖细节的话，很多创新细节其实都只是 PPT 包装的内容，很缺乏深度。于是简单了解以后，发现了我们学校老师的：<a target="_blank" rel="noopener" href="https://www.mtxb.com.cn/article/doi/10.13225/j.cnki.jccs.2025.1659">基于知识增强的冲击地压垂域大模型构建及应用</a>,里面关注的核心因素与我们顶板灾害几乎完全一致，同时里面用到的大模型技术栈也是我都比较熟悉的，只是没有系统地去工程化实践，以及按科研的这种严谨程度去进行 benchmark 测试，所以打算学习一下这个，以这篇文章的复现作为实践去完善我们的项目。但很可惜啊，我本来想要源代码，还给杨旭老师发了邮件。但是杨旭老师说他们和华为矿山集团签约了项目，马上在山能集团落地了，所以核心代码无法提供。虽然非常可惜，但这也正好给了我一个自己来训练模型进行微调的机会。</p>
+<p>记得之前看到过一个博客，说做这个项目如果没有一个合理、好的 evaluation 方式，那么就不要做，就是 toy 级的。因此，我想先从论文的这一部分入手，构造我们的评测数据集。它是分为客观题和主观题两个部分，并根据应用场景分为了 4 个领域。那么我们这里同理，也构造一下评测数据集。</p>
+<p>首先是语料采集，主要收集的是公开的法律法规（包含《煤矿安全规程》等），以及一些事故案例与科研论文</p>
+<p>这里我们通过提示词诱导 DeepSeek-V4 flash 模型来生成我们的微调语料数据集。我们发现主要有两种格式：<br>
+第一种是 OpenAI 兼容的 message 格式。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">{</span><br>  <span class="hljs-attr">"messages"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><br>    <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"role"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"system"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"content"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"你是一名煤矿顶板灾害领域的专业助手。"</span><br>    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><br>    <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"role"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"user"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"content"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"什么是顶板离层？"</span><br>    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><br>    <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"role"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"assistant"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"content"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"顶板离层是指巷道顶板不同岩层之间由于受力和变形差异而产生相对分离的现象。"</span><br>    <span class="hljs-punctuation">}</span><br>  <span class="hljs-punctuation">]</span><br><span class="hljs-punctuation">}</span><br></code></pre></td></tr></tbody></table></figure>
+<p>如果是有思维链的微调（reasoning SFT），那么可以用 <think> 标签和训练模板来进行组织</think></p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">{</span><br>  <span class="hljs-attr">"messages"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><br>    <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"role"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"system"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"content"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"你是一名煤矿顶板灾害分析助手。"</span><br>    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><br>    <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"role"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"user"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"content"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"某监测点连续四次离层监测值分别为2、4、8、15mm，分析其变化趋势。"</span><br>    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><br>    <span class="hljs-punctuation">{</span><br>      <span class="hljs-attr">"role"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"assistant"</span><span class="hljs-punctuation">,</span><br>      <span class="hljs-attr">"content"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"&lt;think&gt;\n相邻监测值的增量分别为2、4、7mm，增量逐次扩大。若采样时间间隔一致，则表明离层变化速率呈上升趋势。但题目未提供监测间隔、设备误差及风险判定依据，因此不能直接确定灾害等级。\n&lt;/think&gt;\n该监测序列呈持续增长趋势。如果采样时间间隔一致，则还表现出变化加快的特征。现有信息不足以确定具体风险等级。"</span><br>    <span class="hljs-punctuation">}</span><br>  <span class="hljs-punctuation">]</span><br><span class="hljs-punctuation">}</span><br></code></pre></td></tr></tbody></table></figure>
+<p>如果是在数据集生产阶段，我们在蒸馏阶段生成训练数据集时，其实可以将推理过程和答案区分开来。这样的话，我们就可以通过这一份数据集，后期利用 Python 脚本的不同处理，来分别构造普通的 SFT 数据集、含有思维链的 SFT 数据集，以及偏好训练的数据集。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">{</span><br>  <span class="hljs-attr">"id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"roof_000001"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"system"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"你是一名煤矿顶板灾害分析助手。"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"question"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"分析连续四次顶板离层监测值。"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"reasoning"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"根据相邻监测数据计算变化增量，判断变化趋势，并检查风险判断所需的条件是否充分。"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"answer"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"监测数据呈持续增长趋势，但现有信息不足以确定风险等级。"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"category"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"monitoring_analysis"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"difficulty"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"medium"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"source"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"synthetic"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"verified"</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><br><span class="hljs-punctuation">}</span><br></code></pre></td></tr></tbody></table></figure>
+<p>还有一种就是Alpaca，就是 instruction、input、output 这样的形式，这里 instruction 是模型要完成的任务，input 是完成任务所需的材料，output 是期望模型生成的回答。如果是普通知识问答，那直接 instruction 和 output 就可以了，input 可以为空字符串。</p>
+<figure class="highlight json"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">{</span><br>  <span class="hljs-attr">"instruction"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"分析以下顶板监测数据"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"input"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"连续三次监测结果呈增长趋势。"</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">"output"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"监测数据表明变形存在持续发展的趋势，但仅凭这组数据不足以确定风险等级。"</span><br><span class="hljs-punctuation">}</span><br></code></pre></td></tr></tbody></table></figure>
+<p>其实，如果我们有大量的煤矿规程、教材、论文，没有进行指令微调的话，我们可以考虑使用 text 格式来进行继续预训练 CPT</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">{<br>  "text": "煤矿顶板灾害是煤矿生产过程中重要的地质与工程灾害类型之一……"<br>}<br></code></pre></td></tr></tbody></table></figure>
+<p>原来我们参考论文里面使用的是Qwen3-8B 的模型，之前在法律方向，学长用的也是这个模型。但是不能总是循规蹈矩用过时的模型。正好最近看到 Qwen4 的效果非常好，而且激活参数非常少，能在显存比较少的情况下跑起大参数的模型。于是我看中了 Qwen4 35B 这个模型，它是 35B 参数，运行起来激活参数是 3B，正好比较合适。</p>
 
                 
               </div>
